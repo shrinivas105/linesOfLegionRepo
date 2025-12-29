@@ -1,0 +1,281 @@
+/* --- BASE & ORIGINAL UTILITIES (Preserving your 7kb structure) --- */
+:root {
+  --gold: #d4af37;
+  --bronze: #cd7f32;
+  /* Lightened Marble for better visibility */
+  --marble-light: #fdfaf5; 
+  --marble-dark: #8b4513; /* Richer Sienna Marble instead of dark blood */
+  /* Replaced Muddy Purple with Royal Tyrian Purple */
+  --imperial-purple: #990033; 
+  --stone-bg: #1a1a1a;
+  --bg-dark: #050505;
+}
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Forum', serif;
+  background: radial-gradient(circle, #2a2a2a 0%, var(--bg-dark) 100%);
+  background-image: url('https://www.transparenttextures.com/patterns/dark-leather.png');
+  color: var(--marble-light);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  overflow-x: hidden;
+}
+
+/* --- MENU & COMMAND TABLET --- */
+.menu {
+  max-width: 720px;
+  width: 100%;
+  margin: auto;
+  padding: 28px 24px;
+  background: rgba(15, 15, 15, 0.95);
+  border: 4px solid;
+  border-image: linear-gradient(to bottom, var(--gold), #aa771c) 1;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.9);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.menu-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.menu-subtitle {
+  font-size: 0.75rem;
+  color: #aaa;
+  max-width: 520px;
+  margin: 0 auto 18px;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* --- LEGION CARDS (Merged with your original layouts) --- */
+.legion-card {
+  margin: 16px auto;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  width: 100%;
+  max-width: 480px;
+  text-align: left;
+}
+
+.legion-card.masters {
+  border-left: 4px solid var(--gold);
+  background: linear-gradient(180deg, #141209, #0c0b07);
+}
+
+.legion-card.club {
+  border-left: 4px solid var(--bronze);
+}
+
+.legion-header {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.rank-progress {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.rank-step {
+  flex: 1;
+  font-size: 0.65rem;
+  padding: 6px 2px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  text-align: center;
+  color: #666;
+}
+
+.rank-step.active {
+  background: var(--imperial-purple);
+  color: var(--gold);
+  border-color: var(--gold);
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* --- THE BATTLEFIELD (Chess Board) --- */
+.game-container {
+  max-width: 480px;
+  width: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  /* Ensure the container doesn't jump when messages appear */
+  min-height: 600px; 
+}
+.board-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1; 
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr); 
+  border: 6px solid #1a1a1a;
+  box-shadow: 0 0 50px rgba(0,0,0,1);
+  background: #000;
+  /* PREVENTS RESIZING: Forces the board to stay the same size */
+  flex-shrink: 0; 
+}
+/* --- COMMANDER MESSAGES (Improved Visibility) --- */
+.warning-message {
+  background: rgba(0, 0, 0, 0.85); /* Darker background for contrast */
+  border: 2px solid var(--gold);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 0.9rem;
+  /* Change text to Gold/Yellow for visibility on dark leather */
+  color: var(--gold); 
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.warning-message span {
+  color: #ff4444 !important; /* Keep demotion threats in bright red */
+}
+/* --- HINT / THEORY MESSAGE --- */
+.theory-message {
+  background: rgba(15, 15, 15, 0.95);
+  border: 1px solid var(--gold);
+  color: var(--marble-light);
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  /* Ensure this doesn't push the board */
+  overflow-y: auto;
+}
+.square.light {
+  background: var(--marble-light) url('https://www.transparenttextures.com/patterns/marble-vibrant.png');
+  filter: brightness(1.1); /* Makes light squares pop */
+}
+
+.square.dark {
+  background: var(--marble-dark) url('https://www.transparenttextures.com/patterns/marble-vibrant.png');
+  filter: contrast(1.1); /* Sharpens the dark marble grain */
+}
+
+/* Highlight for selected pieces using a glow rather than a dark overlay */
+.square.selected {
+  background: rgba(255, 215, 0, 0.4) !important;
+  box-shadow: inset 0 0 20px var(--gold), 0 0 10px var(--gold);
+}
+
+.piece {
+  width: 90%;
+  height: 90%;
+  /* Increased drop shadow for better contrast against dark squares */
+  filter: drop-shadow(0 0 2px #000) drop-shadow(0 4px 6px rgba(0,0,0,0.9));
+  z-index: 5;
+}
+/* --- TACTICAL BUTTONS (Scutum Shield Shape) --- */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.btn-tactical {
+  background: linear-gradient(135deg, var(--imperial-purple), #660022);
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  font-family: 'Cinzel', serif;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  box-shadow: 0 4px 0 #4d001a; /* Darker bottom edge for 3D look */
+  /* Scutum Shield Shape */
+  clip-path: polygon(10% 0, 90% 0, 100% 20%, 100% 80%, 90% 100%, 10% 100%, 0 80%, 0 20%);
+}
+
+.btn-tactical:active {
+  background: var(--gold);
+  color: #000;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #4d001a;
+}
+/* --- GAME LIST & HISTORY (Restoring your original 7kb logic) --- */
+.game-list-item {
+  background: rgba(255,255,255,0.05);
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  border-left: 2px solid var(--gold);
+}
+
+.game-list-item a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.battle-history {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.battle-badges {
+  display: flex;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.battle-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.battle-badge.levy { background: #555; }
+.battle-badge.hastatus { background: #cd7f32; }
+.battle-badge.principes { background: #9b59b6; }
+.battle-badge.triarius { background: #d4af37; }
+
+/* --- SUMMARY SCROLL --- */
+.end-summary {
+  background: rgba(20, 20, 20, 0.95);
+  border: 2px solid var(--gold);
+  padding: 20px;
+  margin: 15px 0;
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.author-note {
+  font-size: 0.75rem;
+  color: #555;
+  text-align: center;
+  margin-top: 30px;
+  font-style: italic;
+}
